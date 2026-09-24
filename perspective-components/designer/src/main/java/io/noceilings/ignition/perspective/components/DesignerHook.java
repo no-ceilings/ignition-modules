@@ -7,6 +7,7 @@ import com.inductiveautomation.ignition.designer.model.AbstractDesignerModuleHoo
 import com.inductiveautomation.ignition.designer.model.DesignerContext;
 import com.inductiveautomation.perspective.designer.DesignerComponentRegistry;
 import com.inductiveautomation.perspective.designer.api.PerspectiveDesignerInterface;
+import io.noceilings.ignition.perspective.components.container.InteractionDetails;
 import io.noceilings.ignition.perspective.components.display.Image;
 
 /**
@@ -42,6 +43,7 @@ public class DesignerHook extends AbstractDesignerModuleHook {
 
         // register components to get them on the palette
         registry.registerComponent(Image.DESCRIPTOR);
+        registry.registerComponent(InteractionDetails.DESCRIPTOR);
         // register design delegates to get the special config UI when a component type is selected in the designer
     }
 
@@ -53,5 +55,6 @@ public class DesignerHook extends AbstractDesignerModuleHook {
 
     private void removeComponents() {
         registry.removeComponent(Image.COMPONENT_ID);
+        registry.removeComponent(InteractionDetails.COMPONENT_ID);
     }
 }
