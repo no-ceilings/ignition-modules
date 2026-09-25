@@ -5,10 +5,15 @@ import com.inductiveautomation.ignition.common.licensing.LicenseState;
 import com.inductiveautomation.ignition.common.util.LoggerEx;
 import com.inductiveautomation.ignition.designer.model.AbstractDesignerModuleHook;
 import com.inductiveautomation.ignition.designer.model.DesignerContext;
+import com.inductiveautomation.ignition.designer.navtree.icon.InteractiveSvgIcon;
 import com.inductiveautomation.perspective.designer.DesignerComponentRegistry;
 import com.inductiveautomation.perspective.designer.api.PerspectiveDesignerInterface;
 import io.noceilings.ignition.perspective.components.container.InteractionDetails;
 import io.noceilings.ignition.perspective.components.display.Image;
+
+import javax.annotation.Nonnull;
+import javax.swing.*;
+import java.util.Optional;
 
 /**
  * The 'hook' class for the designer scope of the module.  Registered in the ignitionModule configuration of the
@@ -43,10 +48,15 @@ public class DesignerHook extends AbstractDesignerModuleHook {
 
         // register components to get them on the palette
         registry.registerComponent(Image.DESCRIPTOR);
-        registry.registerComponent(InteractionDetails.DESCRIPTOR);
-        // register design delegates to get the special config UI when a component type is selected in the designer
+        registry.registerComponent(DesignerResources.DESCRIPTOR);
+        registry.registerComponent(new DelegatingComponentDescriptor(InteractionDetails.DESCRIPTOR) {
+            @Nonnull
+            @Override
+            public Optional<Icon> getIcon() {
+                return Optional.of(InteractiveSvgIcon.createIcon(DesignerHook.class, "/img/components/InteractionDetails/interactionDetails.icon.svg"));
+            }
+        });
     }
-
 
     @Override
     public void shutdown() {
@@ -56,5 +66,6 @@ public class DesignerHook extends AbstractDesignerModuleHook {
     private void removeComponents() {
         registry.removeComponent(Image.COMPONENT_ID);
         registry.removeComponent(InteractionDetails.COMPONENT_ID);
+        registry.removeComponent(DesignerResources.COMPONENT_ID);
     }
 }

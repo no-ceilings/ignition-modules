@@ -32,7 +32,7 @@ public class InteractionDetails {
         .setSchema(SCHEMA) //  this could alternatively be created purely in Java if desired
         .setName("No Ceilings Interaction Details Container")
         .addPaletteEntry("", "Interaction Details", "A simple event listening container.", null, null)
-        .setDefaultMetaName("NoCeilingsInteractionDetailsContainer")
+        .setDefaultMetaName("InteractionDetails")
         .setResources(Config.BROWSER_RESOURCES)
         .build();
 }

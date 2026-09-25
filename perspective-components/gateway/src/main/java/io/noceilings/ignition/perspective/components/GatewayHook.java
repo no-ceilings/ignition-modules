@@ -39,6 +39,7 @@ public class GatewayHook extends AbstractGatewayModuleHook {
             log.info("Registering No Ceilings components.");
             this.componentRegistry.registerComponent(Image.DESCRIPTOR);
             this.componentRegistry.registerComponent(InteractionDetails.DESCRIPTOR);
+            this.componentRegistry.registerComponent(DesignerResources.DESCRIPTOR);
         } else {
             log.error("Reference to component registry not found, No Ceilings Components will fail to function!");
         }
@@ -50,6 +51,7 @@ public class GatewayHook extends AbstractGatewayModuleHook {
         if (this.componentRegistry != null) {
             this.componentRegistry.removeComponent(Image.COMPONENT_ID);
             this.componentRegistry.removeComponent(InteractionDetails.COMPONENT_ID);
+            this.componentRegistry.removeComponent(DesignerResources.COMPONENT_ID);
         } else {
             log.warn("Component registry was null, could not unregister NoCeilings Components.");
         }

@@ -27,8 +27,12 @@ export class InteractionDetailsComponentDesignDelegate implements ContainerDesig
     }
 }
 
-if (window.hasOwnProperty('PerspectiveDesigner')) {
-    InteractionRegistry.registerInteractionDelegates(
-        new  InteractionDetailsComponentDesignDelegate()
-    );
-}
+InteractionRegistry.registerInteractionDelegates(
+    new  InteractionDetailsComponentDesignDelegate()
+);
+
+// if (window.hasOwnProperty('PerspectiveDesigner')) {
+//     InteractionRegistry.registerInteractionDelegates(
+//         new  InteractionDetailsComponentDesignDelegate()
+//     );
+// }
