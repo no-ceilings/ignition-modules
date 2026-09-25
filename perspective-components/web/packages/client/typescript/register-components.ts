@@ -1,11 +1,9 @@
 import {ComponentMeta, ComponentRegistry} from '@inductiveautomation/perspective-client';
 import { Image, ImageMeta } from './components/Image';
 import { InteractionDetails, InteractionDetailsMeta } from './components/InteractionDetails';
-
+import '../scss/main';
 // export so the components are referencable, e.g. `RadComponents['Image']
 export {Image, InteractionDetails};
-
-import '../scss/main';
 
 // as new components are implemented, import them, and add their meta to this array
 const components: Array<ComponentMeta> = [

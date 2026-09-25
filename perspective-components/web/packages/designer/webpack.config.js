@@ -9,30 +9,38 @@ const LibName = "no-ceilings-designer-components";
 
 // function that copies the result of the webpack from the dist/ folder into the gateway resources folder
 function copyToResources() {
-    const generatedResourceDir = path.resolve(__dirname, '../..', 'build/generated-resources/mounted/');
-    const toCopy = path.resolve(__dirname, "dist/", `${LibName}.js`);
-    const resourcePath = path.resolve(generatedResourceDir, `${LibName}.js`);
+    const generatedResourcesDir = path.resolve(__dirname, '../..', 'build/generated-resources/mounted/');
+    const jsToCopy = path.resolve(__dirname, "dist/", `${LibName}.js`);
+    const cssToCopy = path.resolve(__dirname, "dist/", `${LibName}.css`);
+    const jSResourcePath = path.resolve(generatedResourcesDir, `${LibName}.js`);
+    const cssResourcePath = path.resolve(generatedResourcesDir, `${LibName}.css`);
 
+    const toCopy = [{from:jsToCopy, to: jSResourcePath}, {from: cssToCopy, to: cssResourcePath}];
 
     // if the desired folder doesn't exist, create it
-    if (!fs.existsSync(generatedResourceDir)){
-        fs.mkdirSync(generatedResourceDir, {recursive: true})
+    if (!fs.existsSync(generatedResourcesDir)){
+        fs.mkdirSync(generatedResourcesDir, {recursive: true})
     }
 
-    try {
-        console.log(`copying ${toCopy}...`);
-        fs.access(toCopy, fs.constants.R_OK, (err) => {
+    toCopy.forEach( file => {
+        console.log(`copying ${file} into ${generatedResourcesDir}...`);
 
-            if (!err) {
-                fs.createReadStream(toCopy)
-                    .pipe(fs.createWriteStream(resourcePath));
-            } else {
-                console.log(`Error when attempting to copy ${toCopy} into ${resourcePath}`)
-            }
-        });
-    } catch (err) {
-        console.log(err);
-    }
+        try {
+            fs.access(file.from, fs.constants.R_OK, (err) => {
+                if (!err) {
+                    fs.createReadStream(file.from)
+                        .pipe(fs.createWriteStream(file.to));
+                } else {
+                    console.log(`Error when attempting to copy ${file.from} into ${file.to}`)
+                    console.log(err)
+                }
+            });
+        } catch (err) {
+            console.error(err);
+            // rethrow to fail build
+            throw err;
+        }
+    });
 }
 
 
@@ -50,15 +58,15 @@ var config = {
     },
 
     // Enable sourcemaps for debugging webpack's output.
-    devtool: "eval-source-map",
+     devtool: "source-map",
 
     resolve: {
-        extensions: [".jsx", ".js", ".ts", ".tsx", ".d.ts"],
+        extensions: [".jsx", ".js", ".ts", ".tsx", ".d.ts", ".css", ".scss"],
         modules: [
-            // look at the local as well as shared node modules when resolving dependencies
-            path.resolve(__dirname, "../../node_modules")
+            path.resolve(__dirname, "../../node_modules")  // look at the local as well as shared node modules when resolving dependencies
         ]
     },
+
     module: {
         rules: [
             {
@@ -94,6 +102,10 @@ var config = {
         new AfterBuildPlugin(function(stats) {
             copyToResources();
         }),
+        // pulls CSS out into a single file instead of dynamically inlining it
+        new MiniCssExtractPlugin({
+            filename: `${LibName}.css`
+        })
     ],
 
     // IMPORTANT -- don't include these things as part of the webpack bundle.  They are 'provided' via perspective.
@@ -104,7 +116,19 @@ var config = {
         "mobx-react": "mobxReact",
         "@inductiveautomation/perspective-client": "PerspectiveClient",
         "@inductiveautomation/perspective-designer": "PerspectiveDesigner"
-    }
+    },
+    optimization: {
+        splitChunks: {
+            cacheGroups: {
+                styles: {
+                    name: 'styles',
+                    test: /\.css$/,
+                    chunks: 'all',
+                    enforce: true,
+                },
+            },
+        },
+    },
 };
 
 
