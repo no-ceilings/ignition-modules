@@ -4,35 +4,53 @@ import {
     Component,
     ComponentMeta,
     ComponentProps,
+    IconRenderer,
+    LayoutBuilder,
+    layoutCallbackCreator,
     PComponent,
     PropertyTree,
     SizeObject,
-    LayoutBuilder,
-    layoutCallbackCreator
+    Theming
 } from '@inductiveautomation/perspective-client';
 
 export const COMPONENT_TYPE = "noceilings.container.interactionDetails";
 
 export interface InteractionDetailsProps {
+    direction: "row" | "column";
+    alignItems: string;
+    alignContent: string;
+    justify: string;
+    wrap: "nowrap" | "wrap" | "wrap-reverse";
 }
 
-export class InteractionDetails extends Component<ComponentProps<InteractionDetailsProps>, any> {
+export class InteractionDetails extends Component<
+    ComponentProps<InteractionDetailsProps>,
+    any
+> {
     render() {
-        const { style, ...emittedProps } = this.props.emit();
+        const { store, props } = this.props;
+        const emittedProps = this.props.emit();
+
+        const style = {
+            ...emittedProps.style,
+            display: "flex",
+            flexDirection: props.direction,
+            justifyContent: props.justify,
+            alignItems: props.alignItems,
+            alignContent: props.alignContent,
+            flexWrap: props.wrap
+        };
+
+        const buildLayout: LayoutBuilder = () => ({});
+        const layout = layoutCallbackCreator.forStyle(buildLayout);
 
         return (
-            <div {...emittedProps} {...this.props.props}>
-                {this.props.store.children && this.props.store.children.length === 0 && (
-                    <div>
-                        <p>Drop components here</p>
-                    </div>
-                )}
-
-                {this.props.store.children.map((componentStore, index) => {
+            <div
+                {...emittedProps}
+                style={style}
+            >
+                {store.children.map((componentStore, index) => {
                     const Component = componentStore.getComponent();
-
-                    const buildLayout: LayoutBuilder = () => ({});
-                    const layout = layoutCallbackCreator.forStyle(buildLayout);
 
                     return (
                         <Component
@@ -41,6 +59,25 @@ export class InteractionDetails extends Component<ComponentProps<InteractionDeta
                         />
                     );
                 })}
+
+                {this.props.deepSelected && store.children.length === 0 && (
+                    <div
+                        className={`add-child-wrapper ${Theming.Designing.Container.ADD_CHILD}`}
+                    >
+                        <IconRenderer
+                            path="material/add_box"
+                            size={22}
+                            color="currentColor"
+                            otherProps={{
+                                className: "add-child-icon material-icons md-22"
+                            }}
+                        />
+
+                        <div className="add-child-message">
+                            Drag a component into the container
+                        </div>
+                    </div>
+                )}
             </div>
         );
     }
@@ -66,6 +103,12 @@ export class InteractionDetailsMeta implements ComponentMeta {
     }
 
     getPropsReducer(tree: PropertyTree): InteractionDetailsProps {
-        return {};
+        return {
+            direction: tree.readString("direction") as "row" | "column",
+            alignItems: tree.readString("alignItems"),
+            alignContent: tree.readString("alignContent"),
+            justify: tree.readString("justify"),
+            wrap: tree.readString("wrap") as "nowrap" | "wrap" | "wrap-reverse"
+        };
     }
 }
