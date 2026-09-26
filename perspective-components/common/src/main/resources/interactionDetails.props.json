@@ -9,19 +9,44 @@
             "type": "string",
             "enum": [
                 "row",
-                "column"
+                "row-reverse",
+                "column",
+                "column-reverse"
             ],
             "description": "Direction of the stack component",
             "default": "row"
         },
+        "wrap": {
+            "type": "string",
+            "enum": [
+                "nowrap",
+                "wrap",
+                "wrap-reverse"
+            ],
+            "description": "Wrapping behavior of the stack component",
+            "default": "nowrap"
+        },
+        "justify": {
+            "type": "string",
+            "enum": [
+                "flex-start",
+                "flex-end",
+                "center",
+                "space-between",
+                "space-around",
+                "space-evenly"
+            ],
+            "description": "Alignment of items along the main axis",
+            "default": "flex-start"
+        },
         "alignItems": {
             "type": "string",
             "enum": [
-                "stretch",
                 "flex-start",
-                "center",
                 "flex-end",
-                "baseline"
+                "center",
+                "baseline",
+                "stretch"
             ],
             "description": "Alignment of items along the cross axis",
             "default": "stretch"
@@ -40,33 +65,11 @@
             "description": "Alignment of lines along the cross axis",
             "default": "stretch"
         },
-        "justify": {
-            "type": "string",
-            "enum": [
-                "flex-start",
-                "center",
-                "flex-end",
-                "space-between",
-                "space-around",
-                "space-evenly"
-            ],
-            "description": "Alignment of items along the main axis",
-            "default": "flex-start"
-        },
-        "wrap": {
-            "type": "string",
-            "enum": [
-                "nowrap",
-                "wrap",
-                "wrap-reverse"
-            ],
-            "description": "Wrapping behavior of the stack component",
-            "default": "nowrap"
-        },
         "style": {
             "$ref": "urn:ignition-schema:schemas/style-properties.schema.json",
             "default": {
-                "classes": ""
+                "classes": "",
+                "overflow": "auto"
             }
         }
     }

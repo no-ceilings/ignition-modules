@@ -1,5 +1,6 @@
-package io.noceilings.ignition.perspective.components;
+package io.noceilings.ignition.perspective.components.common;
 
+import java.io.InputStreamReader;
 import java.util.Collection;
 import java.util.Optional;
 import java.util.Set;
@@ -8,6 +9,7 @@ import javax.annotation.Nullable;
 import javax.swing.Icon;
 
 import com.inductiveautomation.ignition.common.gson.JsonObject;
+import com.inductiveautomation.ignition.common.gson.JsonParser;
 import com.inductiveautomation.ignition.common.jsonschema.JsonSchema;
 import com.inductiveautomation.perspective.common.api.*;
 

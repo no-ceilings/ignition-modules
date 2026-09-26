@@ -1,4 +1,4 @@
-package io.noceilings.ignition.perspective.components;
+package io.noceilings.ignition.perspective.components.gateway;
 
 import com.inductiveautomation.ignition.common.licensing.LicenseState;
 import com.inductiveautomation.ignition.common.util.LoggerEx;
@@ -7,9 +7,10 @@ import com.inductiveautomation.ignition.gateway.model.GatewayContext;
 import com.inductiveautomation.perspective.common.api.ComponentRegistry;
 import com.inductiveautomation.perspective.gateway.api.ComponentModelDelegateRegistry;
 import com.inductiveautomation.perspective.gateway.api.PerspectiveContext;
-import io.noceilings.ignition.perspective.components.container.InteractionDetails;
-import io.noceilings.ignition.perspective.components.display.Image;
-
+import io.noceilings.ignition.perspective.components.common.Config;
+import io.noceilings.ignition.perspective.components.common.DesignerBrowserResources;
+import io.noceilings.ignition.perspective.components.common.container.InteractionDetails;
+import io.noceilings.ignition.perspective.components.common.display.Image;
 import java.util.Optional;
 
 public class GatewayHook extends AbstractGatewayModuleHook {
@@ -39,7 +40,7 @@ public class GatewayHook extends AbstractGatewayModuleHook {
             log.info("Registering No Ceilings components.");
             this.componentRegistry.registerComponent(Image.DESCRIPTOR);
             this.componentRegistry.registerComponent(InteractionDetails.DESCRIPTOR);
-            this.componentRegistry.registerComponent(DesignerResources.DESCRIPTOR);
+            this.componentRegistry.registerComponent(DesignerBrowserResources.DESCRIPTOR);
         } else {
             log.error("Reference to component registry not found, No Ceilings Components will fail to function!");
         }
@@ -51,7 +52,7 @@ public class GatewayHook extends AbstractGatewayModuleHook {
         if (this.componentRegistry != null) {
             this.componentRegistry.removeComponent(Image.COMPONENT_ID);
             this.componentRegistry.removeComponent(InteractionDetails.COMPONENT_ID);
-            this.componentRegistry.removeComponent(DesignerResources.COMPONENT_ID);
+            this.componentRegistry.removeComponent(DesignerBrowserResources.COMPONENT_ID);
         } else {
             log.warn("Component registry was null, could not unregister NoCeilings Components.");
         }

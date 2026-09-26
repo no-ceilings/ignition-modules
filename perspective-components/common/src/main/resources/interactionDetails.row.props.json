@@ -1,0 +1,11 @@
+{
+    "alignItems": "stretch",
+    "alignContent": "stretch",
+    "justify": "flex-start",
+    "wrap": "nowrap",
+    "direction": "row",
+    "style": {
+        "classes": "",
+        "overflow": "auto"
+    }
+}

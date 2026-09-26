@@ -44,8 +44,8 @@ ignitionModule {
     // Ignition which classes should be loaded in a given scope.
     hooks.putAll(
         mapOf(
-            "io.noceilings.ignition.perspective.components.GatewayHook" to "G",
-            "io.noceilings.ignition.perspective.components.DesignerHook" to "D"
+            "io.noceilings.ignition.perspective.components.gateway.GatewayHook" to "G",
+            "io.noceilings.ignition.perspective.components.designer.DesignerHook" to "D"
         )
     )
     skipModlSigning.set(true)

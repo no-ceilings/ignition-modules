@@ -29,11 +29,10 @@ export class InteractionDetails extends Component<
 > {
     render() {
         const { store, props } = this.props;
-        const emittedProps = this.props.emit();
+        const emittedProps = this.props.emit({classes: ["flex-container","responsive-container","ia_container--primary"]});
 
         const style = {
             ...emittedProps.style,
-            display: "flex",
             flexDirection: props.direction,
             justifyContent: props.justify,
             alignItems: props.alignItems,
@@ -41,20 +40,36 @@ export class InteractionDetails extends Component<
             flexWrap: props.wrap
         };
 
-        const buildLayout: LayoutBuilder = () => ({});
-        const layout = layoutCallbackCreator.forStyle(buildLayout);
 
         return (
-            <div
-                {...emittedProps}
-                style={style}
-            >
+            <div {...emittedProps} style={style}>
                 {store.children.map((componentStore, index) => {
                     const Component = componentStore.getComponent();
 
+                    const buildLayout: LayoutBuilder = () => {
+                        const { position } = componentStore;
+                        const style: React.CSSProperties = {};
+
+                        if (position) {
+                            const grow = position.read("grow");
+                            const shrink = position.read("shrink");
+                            const basis = position.read("basis");
+                            const display = position.readBoolean("display", true);
+
+                            if (grow !== undefined) style.flexGrow = grow;
+                            if (shrink !== undefined) style.flexShrink = shrink;
+                            if (basis !== undefined) style.flexBasis = basis;
+                            if (!display) style.display = "none";
+                        }
+
+                        return style;
+                    };
+
+                    const layout = layoutCallbackCreator.forStyle(buildLayout);
+
                     return (
                         <Component
-                            key={index}
+                            key={`component-${index}`}
                             layout={layout}
                         />
                     );

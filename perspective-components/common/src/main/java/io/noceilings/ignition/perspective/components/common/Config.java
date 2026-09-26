@@ -1,4 +1,4 @@
-package io.noceilings.ignition.perspective.components;
+package io.noceilings.ignition.perspective.components.common;
 
 import com.inductiveautomation.perspective.common.api.BrowserResource;
 
@@ -20,19 +20,6 @@ public class Config {
                 "no-ceilings-components-css",
                 String.format("/res/%s/%s.css", URL_ALIAS, URL_ALIAS),
                 BrowserResource.ResourceType.CSS
-            )
-        );
-    public static final Set<BrowserResource> DESIGNER_RESOURCES =
-        Set.of(
-            new BrowserResource(
-                    "no-ceilings-components-css",
-                    String.format("/res/%s/no-ceilings-designer-components.css", URL_ALIAS),
-                    BrowserResource.ResourceType.CSS
-            ),
-            new BrowserResource(
-                    "no-ceilings-designer-components-js",
-                    String.format("/res/%s/no-ceilings-designer-components.js", URL_ALIAS),
-                    BrowserResource.ResourceType.JS
             )
         );
 }

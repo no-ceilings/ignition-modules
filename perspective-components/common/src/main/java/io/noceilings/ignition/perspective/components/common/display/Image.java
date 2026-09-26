@@ -1,9 +1,9 @@
-package io.noceilings.ignition.perspective.components.display;
+package io.noceilings.ignition.perspective.components.common.display;
 
 import com.inductiveautomation.ignition.common.jsonschema.JsonSchema;
 import com.inductiveautomation.perspective.common.api.ComponentDescriptor;
 import com.inductiveautomation.perspective.common.api.ComponentDescriptorImpl;
-import io.noceilings.ignition.perspective.components.Config;
+import io.noceilings.ignition.perspective.components.common.Config;
 
 /**
  * Describes the component to the Java registry so the gateway and designer know to look for the front end elements.

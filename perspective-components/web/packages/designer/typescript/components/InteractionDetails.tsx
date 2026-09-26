@@ -18,7 +18,7 @@ export class InteractionDetailsComponentDesignDelegate implements ContainerDesig
         compDefs: Perspective.ComponentDefinition[],
         selection: SelectionStore,
         dropContainer: DesignerComponentStore,
-        preferredLocation?: PreferredLocation
+        preferredLocation?: PreferredLocation | undefined
     ): Perspective.ComponentInstanceDef[] {
         return compDefs.map((compDef) => ({
             component: compDef,
@@ -30,9 +30,3 @@ export class InteractionDetailsComponentDesignDelegate implements ContainerDesig
 InteractionRegistry.registerInteractionDelegates(
     new  InteractionDetailsComponentDesignDelegate()
 );
-
-// if (window.hasOwnProperty('PerspectiveDesigner')) {
-//     InteractionRegistry.registerInteractionDelegates(
-//         new  InteractionDetailsComponentDesignDelegate()
-//     );
-// }
