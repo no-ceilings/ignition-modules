@@ -1,4 +1,7 @@
+import java.time.LocalDateTime
+import java.time.format.DateTimeFormatter
 import java.util.concurrent.TimeUnit
+
 plugins {
     base
     // the ignition module plugin: https://github.com/inductiveautomation/ignition-module-tools
@@ -7,9 +10,11 @@ plugins {
 }
 
 allprojects {
-    version = "1.0.0"
+    version = "0.0.1"
     group = "io.noceilings"
 }
+
+val buildDate = LocalDateTime.now().format(DateTimeFormatter.ofPattern("yyyyMMddHH"))
 
 ignitionModule {
     // name of the .modl file to build
@@ -18,7 +23,7 @@ ignitionModule {
     // module xml configuration
     name.set("No Ceilings Components")
     id.set("io.noceilings.ignition.perspective.components")
-    moduleVersion.set("${project.version}")
+    moduleVersion.set("${project.version}.${buildDate}")
     moduleDescription.set("A module that adds No Ceilings Components to the Perspective module.")
     requiredIgnitionVersion.set("8.3.0")
     license.set("license.html")
