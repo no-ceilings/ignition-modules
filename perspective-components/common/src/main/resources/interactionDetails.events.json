@@ -1,0 +1,67 @@
+{
+    "events": [
+        {
+            "name": "onClick",
+            "description": "Fired when a click interaction occurs.",
+            "schema": {
+                "type": "object"
+            }
+        },
+        {
+            "name": "onDoubleClick",
+            "description": "Fired when a double-click interaction occurs.",
+            "schema": {
+                "type": "object"
+            }
+        },
+        {
+            "name": "onMouseDown",
+            "description": "Fired when a mouse button is pressed.",
+            "schema": {
+                "type": "object"
+            }
+        },
+        {
+            "name": "onMouseEnter",
+            "description": "Fired when the pointer enters the component.",
+            "schema": {
+                "type": "object"
+            }
+        },
+        {
+            "name": "onMouseLeave",
+            "description": "Fired when the pointer leaves the component.",
+            "schema": {
+                "type": "object"
+            }
+        },
+        {
+            "name": "onMouseMove",
+            "description": "Fired when the pointer moves over the component.",
+            "schema": {
+                "type": "object"
+            }
+        },
+        {
+            "name": "onMouseOver",
+            "description": "Fired when the pointer moves onto the component or one of its descendants.",
+            "schema": {
+                "type": "object"
+            }
+        },
+        {
+            "name": "onMouseOut",
+            "description": "Fired when the pointer moves away from the component or one of its descendants.",
+            "schema": {
+                "type": "object"
+            }
+        },
+        {
+            "name": "onMouseUp",
+            "description": "Fired when a mouse button is released.",
+            "schema": {
+                "type": "object"
+            }
+        }
+    ]
+}

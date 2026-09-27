@@ -65,6 +65,318 @@
             "description": "Alignment of lines along the cross axis",
             "default": "stretch"
         },
+        "targetAttributes": {
+            "type": "array",
+            "items": {
+                "type": "string"
+            },
+            "default": [],
+            "description": "HTML attributes to capture from the event target"
+        },
+        "enabledEvents": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+                "onClick": {
+                    "type": "boolean",
+                    "default": false
+                },
+                "onDoubleClick": {
+                    "type": "boolean",
+                    "default": false
+                },
+                "onMouseDown": {
+                    "type": "boolean",
+                    "default": false
+                },
+                "onMouseEnter": {
+                    "type": "boolean",
+                    "default": false
+                },
+                "onMouseLeave": {
+                    "type": "boolean",
+                    "default": false
+                },
+                "onMouseMove": {
+                    "type": "boolean",
+                    "default": false
+                },
+                "onMouseOver": {
+                    "type": "boolean",
+                    "default": false
+                },
+                "onMouseOut": {
+                    "type": "boolean",
+                    "default": false
+                },
+                "onMouseUp": {
+                    "type": "boolean",
+                    "default": false
+                }
+            },
+            "default": {
+                "onClick": false,
+                "onDoubleClick": false,
+                "onMouseDown": false,
+                "onMouseEnter": false,
+                "onMouseLeave": false,
+                "onMouseMove": false,
+                "onMouseOver": false,
+                "onMouseOut": false,
+                "onMouseUp": false
+            }
+        },
+        "interactions": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+                "onClick": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "properties": {
+                        "timestamp": {
+                            "type": [
+                                "string",
+                                "null"
+                            ],
+                            "format": "date-time",
+                            "default": null,
+                            "description": "Timestamp of the click interaction"
+                        },
+                        "target": {
+                            "type": [
+                                "object",
+                                "null"
+                            ],
+                            "default": null,
+                            "description": "Attributes captured from the clicked element"
+                        }
+                    }
+                },
+                "onDoubleClick": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "properties": {
+                        "timestamp": {
+                            "type": [
+                                "string",
+                                "null"
+                            ],
+                            "format": "date-time",
+                            "default": null,
+                            "description": "Timestamp of the double-click interaction"
+                        },
+                        "target": {
+                            "type": [
+                                "object",
+                                "null"
+                            ],
+                            "default": null,
+                            "description": "Attributes captured from the double-clicked element"
+                        }
+                    }
+                },
+                "onMouseDown": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "properties": {
+                        "timestamp": {
+                            "type": [
+                                "string",
+                                "null"
+                            ],
+                            "format": "date-time",
+                            "default": null,
+                            "description": "Timestamp of the mouse-down interaction"
+                        },
+                        "target": {
+                            "type": [
+                                "object",
+                                "null"
+                            ],
+                            "default": null,
+                            "description": "Attributes captured from the mouse-down element"
+                        }
+                    }
+                },
+                "onMouseEnter": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "properties": {
+                        "timestamp": {
+                            "type": [
+                                "string",
+                                "null"
+                            ],
+                            "format": "date-time",
+                            "default": null,
+                            "description": "Timestamp of the mouse-enter interaction"
+                        },
+                        "target": {
+                            "type": [
+                                "object",
+                                "null"
+                            ],
+                            "default": null,
+                            "description": "Attributes captured from the entered element"
+                        }
+                    }
+                },
+                "onMouseLeave": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "properties": {
+                        "timestamp": {
+                            "type": [
+                                "string",
+                                "null"
+                            ],
+                            "format": "date-time",
+                            "default": null,
+                            "description": "Timestamp of the mouse-leave interaction"
+                        },
+                        "target": {
+                            "type": [
+                                "object",
+                                "null"
+                            ],
+                            "default": null,
+                            "description": "Attributes captured from the left element"
+                        }
+                    }
+                },
+                "onMouseMove": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "properties": {
+                        "timestamp": {
+                            "type": [
+                                "string",
+                                "null"
+                            ],
+                            "format": "date-time",
+                            "default": null,
+                            "description": "Timestamp of the mouse-move interaction"
+                        },
+                        "target": {
+                            "type": [
+                                "object",
+                                "null"
+                            ],
+                            "default": null,
+                            "description": "Attributes captured from the element under the pointer"
+                        }
+                    }
+                },
+                "onMouseOver": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "properties": {
+                        "timestamp": {
+                            "type": [
+                                "string",
+                                "null"
+                            ],
+                            "format": "date-time",
+                            "default": null,
+                            "description": "Timestamp of the mouse-over interaction"
+                        },
+                        "target": {
+                            "type": [
+                                "object",
+                                "null"
+                            ],
+                            "default": null,
+                            "description": "Attributes captured from the element under the pointer"
+                        }
+                    }
+                },
+                "onMouseOut": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "properties": {
+                        "timestamp": {
+                            "type": [
+                                "string",
+                                "null"
+                            ],
+                            "format": "date-time",
+                            "default": null,
+                            "description": "Timestamp of the mouse-out interaction"
+                        },
+                        "target": {
+                            "type": [
+                                "object",
+                                "null"
+                            ],
+                            "default": null,
+                            "description": "Attributes captured from the element under the pointer"
+                        }
+                    }
+                },
+                "onMouseUp": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "properties": {
+                        "timestamp": {
+                            "type": [
+                                "string",
+                                "null"
+                            ],
+                            "format": "date-time",
+                            "default": null,
+                            "description": "Timestamp of the mouse-up interaction"
+                        },
+                        "target": {
+                            "type": [
+                                "object",
+                                "null"
+                            ],
+                            "default": null,
+                            "description": "Attributes captured from the mouse-up element"
+                        }
+                    }
+                }
+            },
+            "default": {
+                "onClick": {
+                    "timestamp": null,
+                    "target": null
+                },
+                "onDoubleClick": {
+                    "timestamp": null,
+                    "target": null
+                },
+                "onMouseDown": {
+                    "timestamp": null,
+                    "target": null
+                },
+                "onMouseEnter": {
+                    "timestamp": null,
+                    "target": null
+                },
+                "onMouseLeave": {
+                    "timestamp": null,
+                    "target": null
+                },
+                "onMouseMove": {
+                    "timestamp": null,
+                    "target": null
+                },
+                "onMouseOver": {
+                    "timestamp": null,
+                    "target": null
+                },
+                "onMouseOut": {
+                    "timestamp": null,
+                    "target": null
+                },
+                "onMouseUp": {
+                    "timestamp": null,
+                    "target": null
+                }
+            }
+        },
         "style": {
             "$ref": "urn:ignition-schema:schemas/style-properties.schema.json",
             "default": {

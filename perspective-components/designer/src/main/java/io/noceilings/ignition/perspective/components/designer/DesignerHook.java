@@ -22,7 +22,7 @@ import java.util.Optional;
  * root build.gradle file.
  */
 public class DesignerHook extends AbstractDesignerModuleHook {
-    private static final LoggerEx logger = LoggerEx.newBuilder().build("noceilings.components");
+    private static final LoggerEx logger = LoggerEx.newBuilder().build("noceilings.components.designer");
 
     private DesignerContext context;
     private DesignerComponentRegistry registry;

@@ -1,6 +1,6 @@
 import {ComponentMeta, ComponentRegistry} from '@inductiveautomation/perspective-client';
 import { Image, ImageMeta } from './components/Image';
-import { InteractionDetails, InteractionDetailsMeta } from './components/InteractionDetails';
+import { InteractionDetails, InteractionDetailsMeta } from './components/InteractionDetails/InteractionDetails';
 import '../scss/main';
 // export so the components are referencable, e.g. `RadComponents['Image']
 export {Image, InteractionDetails};

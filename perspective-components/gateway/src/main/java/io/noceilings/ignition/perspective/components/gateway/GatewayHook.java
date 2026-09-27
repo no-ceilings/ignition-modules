@@ -15,7 +15,7 @@ import java.util.Optional;
 
 public class GatewayHook extends AbstractGatewayModuleHook {
 
-    private static final LoggerEx log = LoggerEx.newBuilder().build("noceilings.gateway.GatewayHook");
+    private static final LoggerEx log = LoggerEx.newBuilder().build("noceilings.components.gateway");
 
     private GatewayContext gatewayContext;
     private PerspectiveContext perspectiveContext;
