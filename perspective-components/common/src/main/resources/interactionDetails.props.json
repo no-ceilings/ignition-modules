@@ -115,15 +115,7 @@
                 }
             },
             "default": {
-                "onClick": false,
-                "onDoubleClick": false,
-                "onMouseDown": false,
-                "onMouseEnter": false,
-                "onMouseLeave": false,
-                "onMouseMove": false,
-                "onMouseOver": false,
-                "onMouseOut": false,
-                "onMouseUp": false
+                "onClick": false
             }
         },
         "interactions": {
@@ -340,38 +332,6 @@
             },
             "default": {
                 "onClick": {
-                    "timestamp": null,
-                    "target": null
-                },
-                "onDoubleClick": {
-                    "timestamp": null,
-                    "target": null
-                },
-                "onMouseDown": {
-                    "timestamp": null,
-                    "target": null
-                },
-                "onMouseEnter": {
-                    "timestamp": null,
-                    "target": null
-                },
-                "onMouseLeave": {
-                    "timestamp": null,
-                    "target": null
-                },
-                "onMouseMove": {
-                    "timestamp": null,
-                    "target": null
-                },
-                "onMouseOver": {
-                    "timestamp": null,
-                    "target": null
-                },
-                "onMouseOut": {
-                    "timestamp": null,
-                    "target": null
-                },
-                "onMouseUp": {
                     "timestamp": null,
                     "target": null
                 }

@@ -10,7 +10,6 @@ import com.inductiveautomation.perspective.gateway.api.PerspectiveContext;
 import io.noceilings.ignition.perspective.components.common.Config;
 import io.noceilings.ignition.perspective.components.common.DesignerBrowserResources;
 import io.noceilings.ignition.perspective.components.common.container.InteractionDetails;
-import io.noceilings.ignition.perspective.components.common.display.Image;
 import java.util.Optional;
 
 public class GatewayHook extends AbstractGatewayModuleHook {
@@ -38,7 +37,6 @@ public class GatewayHook extends AbstractGatewayModuleHook {
 
         if (this.componentRegistry != null) {
             log.info("Registering No Ceilings components.");
-            this.componentRegistry.registerComponent(Image.DESCRIPTOR);
             this.componentRegistry.registerComponent(InteractionDetails.DESCRIPTOR);
             this.componentRegistry.registerComponent(DesignerBrowserResources.DESCRIPTOR);
         } else {
@@ -50,7 +48,6 @@ public class GatewayHook extends AbstractGatewayModuleHook {
     public void shutdown() {
         log.info("Shutting down NoCeilingsComponents module and removing registered components.");
         if (this.componentRegistry != null) {
-            this.componentRegistry.removeComponent(Image.COMPONENT_ID);
             this.componentRegistry.removeComponent(InteractionDetails.COMPONENT_ID);
             this.componentRegistry.removeComponent(DesignerBrowserResources.COMPONENT_ID);
         } else {

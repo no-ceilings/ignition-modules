@@ -8,15 +8,14 @@ import com.inductiveautomation.perspective.common.api.ComponentEventDescriptor;
 
 import java.io.InputStream;
 import java.io.InputStreamReader;
-import java.util.ArrayList;
-import java.util.List;
+import java.util.*;
 
 public class ResourceUtils {
     public static JsonObject getJson(InputStream stream) {
         return JsonParser.parseReader(new InputStreamReader(stream)).getAsJsonObject();
     }
 
-    public static List<ComponentEventDescriptor> loadEvents(InputStream stream) {
+    public static List<ComponentEventDescriptor> getEvents(InputStream stream) {
         JsonObject eventsJson = ResourceUtils.getJson(stream);
 
         List<ComponentEventDescriptor> events = new ArrayList<>();
@@ -34,5 +33,21 @@ public class ResourceUtils {
         }
 
         return events;
+    }
+
+    public static Map<String, JsonObject> getVariants(InputStream stream) {
+        JsonObject json = getJson(stream);
+        Map<String, JsonObject> variants = new LinkedHashMap<>();
+
+        for (JsonElement element : json.getAsJsonArray("variants")) {
+            JsonObject variant = element.getAsJsonObject();
+
+            variants.put(
+                    variant.get("name").getAsString(),
+                    variant.getAsJsonObject("props")
+            );
+        }
+
+        return variants;
     }
 }

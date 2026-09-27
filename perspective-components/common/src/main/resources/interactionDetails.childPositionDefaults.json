@@ -1,6 +1,21 @@
 {
-    "grow": 0,
-    "shrink": 1,
-    "basis": "360px",
-    "display": true
+    "type": "object",
+    "properties": {
+        "grow": {
+            "type": "number",
+            "default": 0
+        },
+        "shrink": {
+            "type": "number",
+            "default": 1
+        },
+        "basis": {
+            "type": "string",
+            "default": "360px"
+        },
+        "display": {
+            "type": "boolean",
+            "default": true
+        }
+    }
 }

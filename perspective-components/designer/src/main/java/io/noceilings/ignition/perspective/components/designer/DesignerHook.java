@@ -11,7 +11,6 @@ import com.inductiveautomation.perspective.designer.api.PerspectiveDesignerInter
 import io.noceilings.ignition.perspective.components.common.DelegatingComponentDescriptor;
 import io.noceilings.ignition.perspective.components.common.DesignerBrowserResources;
 import io.noceilings.ignition.perspective.components.common.container.InteractionDetails;
-import io.noceilings.ignition.perspective.components.common.display.Image;
 
 import javax.annotation.Nonnull;
 import javax.swing.*;
@@ -48,7 +47,6 @@ public class DesignerHook extends AbstractDesignerModuleHook {
 
         registry = pdi.getDesignerComponentRegistry();
 
-        registry.registerComponent(Image.DESCRIPTOR);
         registry.registerComponent(DesignerBrowserResources.DESCRIPTOR);
         registry.registerComponent(new DelegatingComponentDescriptor(InteractionDetails.DESCRIPTOR) {
             @Nonnull
@@ -65,7 +63,6 @@ public class DesignerHook extends AbstractDesignerModuleHook {
     }
 
     private void removeComponents() {
-        registry.removeComponent(Image.COMPONENT_ID);
         registry.removeComponent(InteractionDetails.COMPONENT_ID);
         registry.removeComponent(DesignerBrowserResources.COMPONENT_ID);
     }
