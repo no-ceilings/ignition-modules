@@ -5,7 +5,7 @@ Ignition 8.3 Gateway module providing browser clipboard access to Perspective.
 ## Scripting API
 
 ```python
-system.noceilings.copyToClipboard(value)
+system.noceilings.perspective.copyToClipboard(value)
 ```
 
 The Gateway scripting function targets the originating Perspective page through

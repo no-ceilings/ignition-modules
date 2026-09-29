@@ -1,16 +1,24 @@
 import waitForClientStore from './util/waitForClientStore'
+import copyToClipboard from './scripts/clipboard'
 
-const PROTOCOL = 'noceilings-copy-to-clipboard'
+const COPY_PROTOCOL = 'noceilings-copy-to-clipboard'
+const RESOLVE_PROTOCOL = 'noceilings-copy-to-clipboard-resolve'
 
-interface CopyToClipboardPayload {
+type CopyToClipboardPayload = {
+    id: string
     value: string
 }
 
 waitForClientStore((clientStore) => {
     clientStore.connection.handlers.set(
-        PROTOCOL,
-        (payload: CopyToClipboardPayload) => {
-            void navigator.clipboard.writeText(payload.value)
+        COPY_PROTOCOL,
+        async (payload: CopyToClipboardPayload) => {
+            const success = await copyToClipboard(payload.value)
+
+            clientStore.connection.send(RESOLVE_PROTOCOL, {
+                id: payload.id,
+                success,
+            })
         }
     )
 })

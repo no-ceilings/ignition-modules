@@ -1,4 +1,4 @@
-package io.noceilings.perspective.scripts;
+package io.noceilings.perspective.scripts.gateway;
 
 import com.inductiveautomation.ignition.common.licensing.LicenseState;
 import com.inductiveautomation.ignition.common.script.ScriptManager;
@@ -11,7 +11,8 @@ import com.inductiveautomation.perspective.common.api.ComponentDescriptor;
 import com.inductiveautomation.perspective.common.api.ComponentDescriptorImpl;
 import com.inductiveautomation.perspective.common.api.ComponentRegistry;
 import com.inductiveautomation.perspective.gateway.api.PerspectiveContext;
-import io.noceilings.perspective.scripts.scripting.ClipboardFunctions;
+import io.noceilings.perspective.scripts.common.Config;
+import io.noceilings.perspective.scripts.gateway.scripting.ClipboardFunctions;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -25,7 +26,7 @@ import java.util.Set;
 import java.util.UUID;
 
 public class GatewayHook extends AbstractGatewayModuleHook {
-    private static final Logger LOGGER = LoggerFactory.getLogger("io.noceilings.perspective.scripts.gateway.GatewayHook");
+    private static final Logger LOGGER = LoggerFactory.getLogger("noceilings.perspective.scripts.gateway");
     private static final String COMPONENT_PREFIX = "io.noceilings.perspective.scripts.gateway.";
 
     private GatewayContext gatewayContext;
@@ -37,7 +38,7 @@ public class GatewayHook extends AbstractGatewayModuleHook {
     @Override
     public void setup(GatewayContext context) {
         this.gatewayContext = context;
-        LOGGER.info("Setting up NoCeilings Components module.");
+        LOGGER.info("Setting up NoCeilings Perspective Scripts module.");
     }
 
     @Override
@@ -73,7 +74,7 @@ public class GatewayHook extends AbstractGatewayModuleHook {
     @Override
     public void initializeScriptManager(ScriptManager manager) {
         manager.addScriptModule(
-            "system.perspective",
+            "system.noceilings.perspective",
             new ClipboardFunctions(gatewayContext),
             new PropertiesFileDocProvider()
         );

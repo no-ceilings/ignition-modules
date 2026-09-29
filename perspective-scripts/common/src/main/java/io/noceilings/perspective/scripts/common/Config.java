@@ -1,4 +1,4 @@
-package io.noceilings.perspective.scripts;
+package io.noceilings.perspective.scripts.common;
 
 import com.inductiveautomation.perspective.common.api.BrowserResource;
 import java.util.Set;
