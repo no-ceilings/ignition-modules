@@ -1,5 +1,6 @@
 package io.noceilings.perspective.scripts.gateway.scripting;
 
+import com.inductiveautomation.ignition.common.BundleUtil;
 import com.inductiveautomation.ignition.common.script.builtin.KeywordArgs;
 import com.inductiveautomation.ignition.common.script.builtin.PyArgumentMap;
 import com.inductiveautomation.ignition.common.script.hints.JythonElement;
@@ -22,10 +23,19 @@ import java.util.concurrent.TimeUnit;
 import java.util.function.BiConsumer;
 
 public class ClipboardFunctions extends AbstractScriptingFunctions {
+    static {
+        BundleUtil.get().addBundle(
+                ClipboardFunctions.class.getSimpleName(),
+                ClipboardFunctions.class.getClassLoader(),
+                ClipboardFunctions.class.getName().replace('.', '/')
+        );
+    }
+
     private static final long TIMEOUT_SECONDS = 5L;
 
     private final PerspectiveGatewayContext context;
-    private final ConcurrentHashMap<String, CompletableFuture<Boolean>> requestsInProgress = new ConcurrentHashMap<>();
+    private final ConcurrentHashMap<String, CompletableFuture<Boolean>> requestsInProgress =
+            new ConcurrentHashMap<>();
 
     public ClipboardFunctions(GatewayContext gatewayContext) {
         this.context = (PerspectiveGatewayContext) PerspectiveContext.get(gatewayContext);
@@ -72,7 +82,7 @@ public class ClipboardFunctions extends AbstractScriptingFunctions {
         );
     }
 
-    @JythonElement
+    @JythonElement(docBundlePrefix = "ClipboardFunctions")
     @KeywordArgs(
             names = {"value"},
             types = {String.class}
