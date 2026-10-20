@@ -17,7 +17,8 @@ import {
 import {
     createInteraction,
     InteractionEventName,
-    InteractionEventOutput
+    InteractionEventOutput,
+    TargetElementRule
 } from './interactions';
 
 export const COMPONENT_TYPE = "noceilings.container.interactionDetails";
@@ -29,7 +30,9 @@ export interface InteractionDetailsProps {
     justify: string;
     wrap: "nowrap" | "wrap" | "wrap-reverse";
 
+    targetMode: "attribute" | "element";
     targetAttributes: string[];
+    targetElements: TargetElementRule[];
 
     enabledEvents: {
         onClick: boolean;
@@ -68,9 +71,13 @@ export class InteractionDetails extends Component<
 
         const interaction = createInteraction(
             event,
-            props.targetAttributes
+            props.targetAttributes,
+            props.targetMode,
+            props.targetElements,
+            event.currentTarget as Element
         );
 
+        // Component events are emitted even for {}; only state writes are gated below.
         this.props.componentEvents.fireComponentEvent(
             eventName,
             interaction
@@ -115,6 +122,7 @@ export class InteractionDetails extends Component<
             <div
                 {...emittedProps}
                 style={style}
+                // Root handlers observe child interactions through React event propagation.
                 onClick={(event) =>
                     this.handleInteraction("onClick", event)
                 }
@@ -250,6 +258,9 @@ export class InteractionDetailsMeta implements ComponentMeta {
                 "nowrap" |
                 "wrap" |
                 "wrap-reverse",
+
+            targetMode: (tree.readString("targetMode") || "attribute") as "attribute" | "element",
+            targetElements: tree.readArray("targetElements") as TargetElementRule[],
 
             targetAttributes: tree.readArray(
                 "targetAttributes"

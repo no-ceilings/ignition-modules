@@ -65,13 +65,60 @@
             "description": "Alignment of lines along the cross axis",
             "default": "stretch"
         },
+        "targetMode": {
+            "type": "string",
+            "enum": [
+                "attribute",
+                "element"
+            ],
+            "default": "attribute",
+            "description": "Choose attribute matching or element identity matching."
+        },
         "targetAttributes": {
             "type": "array",
             "items": {
                 "type": "string"
             },
             "default": [],
-            "description": "HTML attributes to capture from the event target"
+            "description": "HTML attributes to capture from the event target",
+            "visibleWhen": {
+                "property": "targetMode",
+                "equals": "attribute"
+            }
+        },
+        "targetElements": {
+            "type": "array",
+            "default": [],
+            "description": "Ordered element identity rules; first matching rule wins.",
+            "visibleWhen": {
+                "property": "targetMode",
+                "equals": "element"
+            },
+            "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                    "attribute": {
+                        "type": "string",
+                        "default": ""
+                    },
+                    "value": {
+                        "type": "string",
+                        "default": ""
+                    },
+                    "attributes": {
+                        "type": "array",
+                        "items": {
+                            "type": "string"
+                        },
+                        "default": []
+                    }
+                },
+                "required": [
+                    "attribute",
+                    "value"
+                ]
+            }
         },
         "enabledEvents": {
             "type": "object",
@@ -142,6 +189,19 @@
                             ],
                             "default": null,
                             "description": "Attributes captured from the clicked element"
+                        },
+                        "value": {
+                            "type": [
+                                "string",
+                                "number",
+                                "boolean",
+                                "array",
+                                "null"
+                            ],
+                            "items": {
+                                "type": "string"
+                            },
+                            "description": "Live value or text content of the clicked element, when available"
                         }
                     }
                 },
@@ -165,6 +225,19 @@
                             ],
                             "default": null,
                             "description": "Attributes captured from the double-clicked element"
+                        },
+                        "value": {
+                            "type": [
+                                "string",
+                                "number",
+                                "boolean",
+                                "array",
+                                "null"
+                            ],
+                            "items": {
+                                "type": "string"
+                            },
+                            "description": "Live value or text content of the clicked element, when available"
                         }
                     }
                 },
@@ -188,6 +261,19 @@
                             ],
                             "default": null,
                             "description": "Attributes captured from the mouse-down element"
+                        },
+                        "value": {
+                            "type": [
+                                "string",
+                                "number",
+                                "boolean",
+                                "array",
+                                "null"
+                            ],
+                            "items": {
+                                "type": "string"
+                            },
+                            "description": "Live value or text content of the clicked element, when available"
                         }
                     }
                 },
@@ -211,6 +297,19 @@
                             ],
                             "default": null,
                             "description": "Attributes captured from the entered element"
+                        },
+                        "value": {
+                            "type": [
+                                "string",
+                                "number",
+                                "boolean",
+                                "array",
+                                "null"
+                            ],
+                            "items": {
+                                "type": "string"
+                            },
+                            "description": "Live value or text content of the clicked element, when available"
                         }
                     }
                 },
@@ -234,6 +333,19 @@
                             ],
                             "default": null,
                             "description": "Attributes captured from the left element"
+                        },
+                        "value": {
+                            "type": [
+                                "string",
+                                "number",
+                                "boolean",
+                                "array",
+                                "null"
+                            ],
+                            "items": {
+                                "type": "string"
+                            },
+                            "description": "Live value or text content of the clicked element, when available"
                         }
                     }
                 },
@@ -257,6 +369,19 @@
                             ],
                             "default": null,
                             "description": "Attributes captured from the element under the pointer"
+                        },
+                        "value": {
+                            "type": [
+                                "string",
+                                "number",
+                                "boolean",
+                                "array",
+                                "null"
+                            ],
+                            "items": {
+                                "type": "string"
+                            },
+                            "description": "Live value or text content of the clicked element, when available"
                         }
                     }
                 },
@@ -280,6 +405,19 @@
                             ],
                             "default": null,
                             "description": "Attributes captured from the element under the pointer"
+                        },
+                        "value": {
+                            "type": [
+                                "string",
+                                "number",
+                                "boolean",
+                                "array",
+                                "null"
+                            ],
+                            "items": {
+                                "type": "string"
+                            },
+                            "description": "Live value or text content of the clicked element, when available"
                         }
                     }
                 },
@@ -303,6 +441,19 @@
                             ],
                             "default": null,
                             "description": "Attributes captured from the element under the pointer"
+                        },
+                        "value": {
+                            "type": [
+                                "string",
+                                "number",
+                                "boolean",
+                                "array",
+                                "null"
+                            ],
+                            "items": {
+                                "type": "string"
+                            },
+                            "description": "Live value or text content of the clicked element, when available"
                         }
                     }
                 },
@@ -326,6 +477,19 @@
                             ],
                             "default": null,
                             "description": "Attributes captured from the mouse-up element"
+                        },
+                        "value": {
+                            "type": [
+                                "string",
+                                "number",
+                                "boolean",
+                                "array",
+                                "null"
+                            ],
+                            "items": {
+                                "type": "string"
+                            },
+                            "description": "Live value or text content of the clicked element, when available"
                         }
                     }
                 }

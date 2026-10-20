@@ -23,6 +23,7 @@ public class ResourceUtils {
         for (JsonElement element : eventsJson.getAsJsonArray("events")) {
             JsonObject event = element.getAsJsonObject();
 
+            // Each event owns its schema in the resource; it is already a JsonElement here.
             events.add(
                 new ComponentEventDescriptor(
                         event.get("name").getAsString(),
