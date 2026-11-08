@@ -13,6 +13,7 @@ dependencies {
     // we have a dependency on the common project.  Use the typesafe syntax here, but could also be written
     // as 'api(project(":common"))'. See https://docs.gradle.org/7.0/release-notes.html on Type-safe project accessors
     implementation(projects.common)
+    modlImplementation("org.seleniumhq.selenium:selenium-chrome-driver:4.27.0")
 
     modlImplementation(projects.web)
 

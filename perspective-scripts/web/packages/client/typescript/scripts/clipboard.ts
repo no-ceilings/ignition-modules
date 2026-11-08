@@ -24,7 +24,14 @@ const copyToClipboard = async (text: string): Promise<boolean> => {
     textarea.select()
 
     try {
-        return document.execCommand('copy')
+        const successful = document.execCommand('copy');
+        if (successful) {
+          console.log('Copied successfully via legacy method.');
+        } else {
+          console.warn('Copy command failed.');
+          console.log(text);
+        }
+        return successful
     } catch (error) {
         console.warn('Text was not copied to clipboard.', error)
         return false

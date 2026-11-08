@@ -13,6 +13,7 @@ import com.inductiveautomation.perspective.common.api.ComponentRegistry;
 import com.inductiveautomation.perspective.gateway.api.PerspectiveContext;
 import io.noceilings.perspective.scripts.common.Config;
 import io.noceilings.perspective.scripts.gateway.scripting.ClipboardFunctions;
+import io.noceilings.perspective.scripts.gateway.scripting.SeleniumFunctions;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -29,6 +30,7 @@ public class GatewayHook extends AbstractGatewayModuleHook {
     private static final Logger LOGGER = LoggerFactory.getLogger("noceilings.perspective.scripts.gateway");
     private static final String COMPONENT_PREFIX = "io.noceilings.perspective.scripts.gateway.";
 
+    private final SeleniumFunctions seleniumFunctions = new SeleniumFunctions();
     private GatewayContext gatewayContext;
     private PerspectiveContext perspectiveContext;
     private ComponentRegistry componentRegistry;
@@ -73,6 +75,7 @@ public class GatewayHook extends AbstractGatewayModuleHook {
 
     @Override
     public void initializeScriptManager(ScriptManager manager) {
+        manager.addScriptModule("system.noceilings.selenium", seleniumFunctions);
         manager.addScriptModule(
             "system.noceilings.perspective",
             new ClipboardFunctions(gatewayContext),
