@@ -1,20 +1,39 @@
-# Introduction 
-TODO: Give a short introduction of your project. Let this section explain the objectives or the motivation behind this project. 
+# No Ceilings Ignition Modules
 
-# Getting Started
-TODO: Guide users through getting your code up and running on their own system. In this section you can talk about:
-1.	Installation process
-2.	Software dependencies
-3.	Latest releases
-4.	API references
+This repository contains two independently built modules for Ignition Perspective. Both declare Ignition 8.3.0 as their minimum version and depend on the Perspective module.
 
-# Build and Test
-TODO: Describe and show how to build your code and run the tests. 
+| Module | What it provides |
+| --- | --- |
+| [Perspective Components](./perspective-components/README.md) | The `InteractionDetails` Flex container (`noceilings.container.interactionDetails`) captures configured mouse interaction metadata from its children. |
+| [Perspective Scripts](./perspective-scripts/README.md) | Gateway scripting for a Perspective page's browser clipboard and Gateway-side Selenium browser automation. |
 
-# Contribute
-TODO: Explain how other users and developers can contribute to make your code better. 
+## Scripting APIs
 
-If you want to learn more about creating good readme files then refer the following [guidelines](https://docs.microsoft.com/en-us/azure/devops/repos/git/create-a-readme?view=azure-devops). You can also seek inspiration from the below readme files:
-- [ASP.NET Core](https://github.com/aspnet/Home)
-- [Visual Studio Code](https://github.com/Microsoft/vscode)
-- [Chakra Core](https://github.com/Microsoft/ChakraCore)
+After installing Perspective Scripts, Gateway scripts can use:
+
+```python
+system.noceilings.perspective.copyToClipboard("Hello world")
+
+selenium = system.noceilings.selenium
+driver = selenium.createChromeDriver()
+try:
+    driver.get("https://example.com")
+finally:
+    driver.quit()
+```
+
+`copyToClipboard` needs a live Perspective page. It returns the browser's success result when a response arrives; a timeout or Gateway failure raises an exception. Selenium runs Chrome on the Gateway and requires a compatible browser and driver setup. See the linked module documentation for configuration and limitations.
+
+## Build
+
+Each module has its own Gradle wrapper and build. Run the appropriate command from the repository root:
+
+```powershell
+cd perspective-components
+.\gradlew.bat build
+
+cd ..\perspective-scripts
+.\gradlew.bat build
+```
+
+On macOS or Linux, use `./gradlew build` from each module directory. The builds use Java, Gradle, and a Node/Yarn frontend toolchain; dependencies must be available from the configured repositories. Install each resulting `.modl` on a compatible Ignition Gateway. The component module also includes a Designer hook; the scripts module runs in Gateway scope.
