@@ -18,7 +18,7 @@ val buildDate = LocalDateTime.now().format(DateTimeFormatter.ofPattern("yyyyMMdd
 
 ignitionModule {
     // name of the .modl file to build
-    fileName.set("NoCeilingsPerspectiveScripts")
+    fileName.set("NoCeilingsPerspectiveScripts-${project.version}")
 
     // module xml configuration
     name.set("No Ceilings Perspective Scripts")
