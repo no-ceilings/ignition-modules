@@ -126,3 +126,38 @@ See [InteractionDetails Wiki](InteractionDetails-Wiki.md) for configuration deta
 - Text from a clicked container may concatenate its descendants' text.
 - Attribute mode does not search ancestors; element mode does.
 - Browser behavior and conditional property visibility should be validated in the target Ignition Designer/runtime.
+
+## Copy to Clipboard
+
+**Component type:** `noceilings.input.copyToClipboard`  
+**Palette category:** Inputs (`input`)
+
+A browser-side button that copies its configured text when activated by the user. It uses Perspective's standard component styling on its outer element and a separate style object for the inner button. Its default appearance uses the active Perspective theme's neutral colors.
+
+| Property | Default | Description |
+| --- | --- | --- |
+| `text` | empty string | Value to copy. An empty value writes an empty string. Bind this to a property or expression as needed. |
+| `label` | Copy | Visible button text. |
+| `enabled` | true | Enables the copy action. |
+| `icon` | `material/content_copy` | Native Perspective icon schema, including the icon picker, color picker and icon style. Supports a path or library/name. |
+| `iconSize` | 16 | Width and height of the icon in pixels. Zero hides the icon. |
+| `iconPosition` | left | Icon placement: left, right, top or bottom. |
+| `style` | empty | Standard Perspective style for the outer component. |
+| `buttonStyle` | empty | Style, including style classes, for the button itself. |
+
+Clear the icon path or set the icon size to zero to hide the icon.
+
+The button uses Perspective's `IconRenderer` for runtime icons and references `urn:ignition-schema:schemas/icon-schema.json` for Designer editing. The default icon color inherits the button text color when blank. The native schema and default Material icon were verified in the supplied Perspective 3.3.11 JARs (Ignition 8.3.6); compatibility with the project's 8.3.4 SDK still requires a build and runtime test.
+
+Palette SVGs for both custom components now omit opacity attributes to avoid the reported Designer graphics warning. See [the Inductive Automation forum workaround](https://forum.inductiveautomation.com/t/designer-error-graphics2d-from-bufferedimage-lacks-buffered-image-hint/90710).
+
+Component events:
+
+- `onCopy`: fired only after the Clipboard API resolves successfully. Payload: empty object.
+- `onCopyError`: fired when access is unavailable or the write is rejected. Payload: `reason` (unavailable or writeFailed) and `message` (a short explanation).
+
+Clipboard access normally requires HTTPS or a trustworthy local origin (localhost), browser support, a user gesture, and appropriate browser permissions. No insecure fallback is attempted. No copied text is sent back in the component events. Use the events to implement project-specific feedback.
+
+Build from source with `./gradlew clean build` (Linux/macOS, use `bash gradlew clean build` if the wrapper is not executable) or `gradlew.bat clean build` (Windows). The generated client and Designer dist directories are excluded from this source delivery so stale bundles are not mistaken for the updated component. The full build and live Designer/session tests were not completed because the build environment could not download Gradle.
+
+Implementation references: user-provided Interaction Details source, [SDK forum styling example](https://forum.inductiveautomation.com/t/questions-on-ignition-sdk-examples-perspective-component/68399) (posts 19–20), and [Ignition 8.3 built-in themes](https://docs.inductiveautomation.com/docs/8.3/ignition-modules/perspective/styles/perspective-built-in-themes).

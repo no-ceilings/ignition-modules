@@ -11,6 +11,7 @@ import com.inductiveautomation.perspective.designer.api.PerspectiveDesignerInter
 import io.noceilings.ignition.perspective.components.common.DelegatingComponentDescriptor;
 import io.noceilings.ignition.perspective.components.common.DesignerBrowserResources;
 import io.noceilings.ignition.perspective.components.common.container.InteractionDetails;
+import io.noceilings.ignition.perspective.components.common.input.CopyToClipboard;
 
 import javax.annotation.Nonnull;
 import javax.swing.*;
@@ -55,6 +56,13 @@ public class DesignerHook extends AbstractDesignerModuleHook {
                 return Optional.of(InteractiveSvgIcon.createIcon(DesignerHook.class, "/components/interactionDetails/interactionDetails.icon.svg" ));
             }
         });
+        registry.registerComponent(new DelegatingComponentDescriptor(CopyToClipboard.DESCRIPTOR) {
+            @Nonnull
+            @Override
+            public Optional<Icon> getIcon() {
+                return Optional.of(InteractiveSvgIcon.createIcon(DesignerHook.class, "/components/copyToClipboard/copyToClipboard.icon.svg"));
+            }
+        });
     }
 
     @Override
@@ -64,6 +72,7 @@ public class DesignerHook extends AbstractDesignerModuleHook {
 
     private void removeComponents() {
         registry.removeComponent(InteractionDetails.COMPONENT_ID);
+        registry.removeComponent(CopyToClipboard.COMPONENT_ID);
         registry.removeComponent(DesignerBrowserResources.COMPONENT_ID);
     }
 }

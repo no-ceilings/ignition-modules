@@ -1,0 +1,67 @@
+{
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+        "text",
+        "label",
+        "enabled",
+        "style",
+        "buttonStyle"
+    ],
+    "properties": {
+        "text": {
+            "type": "string",
+            "description": "Text to copy to the local browser clipboard. An empty string clears the clipboard.",
+            "default": ""
+        },
+        "label": {
+            "type": "string",
+            "description": "Visible button label.",
+            "default": "Copy"
+        },
+        "enabled": {
+            "type": "boolean",
+            "description": "Whether the copy action is available.",
+            "default": true
+        },
+        "icon": {
+            "$ref": "urn:ignition-schema:schemas/icon-schema.json",
+            "description": "Perspective icon to display next to the label. Clear the path to hide the icon.",
+            "default": {
+                "path": "material/content_copy",
+                "color": "",
+                "style": {}
+            }
+        },
+        "iconSize": {
+            "type": "number",
+            "description": "Icon width and height in pixels.",
+            "minimum": 0,
+            "default": 16
+        },
+        "iconPosition": {
+            "type": "string",
+            "description": "Position of the icon relative to the label.",
+            "enum": [
+                "left",
+                "right",
+                "top",
+                "bottom"
+            ],
+            "default": "left"
+        },
+        "style": {
+            "$ref": "urn:ignition-schema:schemas/style-properties.schema.json",
+            "default": {
+                "classes": ""
+            }
+        },
+        "buttonStyle": {
+            "$ref": "urn:ignition-schema:schemas/style-properties.schema.json",
+            "default": {
+                "classes": ""
+            },
+            "description": "Style applied to the inner button."
+        }
+    }
+}

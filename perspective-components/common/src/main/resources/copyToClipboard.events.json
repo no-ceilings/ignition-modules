@@ -1,0 +1,31 @@
+{
+    "events": [
+        {
+            "name": "onCopy",
+            "description": "Fired after the browser confirms that the clipboard write succeeded.",
+            "schema": {
+                "type": "object",
+                "properties": {}
+            }
+        },
+        {
+            "name": "onCopyError",
+            "description": "Fired when the browser clipboard is unavailable or the write fails.",
+            "schema": {
+                "type": "object",
+                "properties": {
+                    "reason": {
+                        "type": "string"
+                    },
+                    "message": {
+                        "type": "string"
+                    }
+                },
+                "required": [
+                    "reason",
+                    "message"
+                ]
+            }
+        }
+    ]
+}
