@@ -161,3 +161,46 @@ Clipboard access normally requires HTTPS or a trustworthy local origin (localhos
 Build from source with `./gradlew clean build` (Linux/macOS, use `bash gradlew clean build` if the wrapper is not executable) or `gradlew.bat clean build` (Windows). The generated client and Designer dist directories are excluded from this source delivery so stale bundles are not mistaken for the updated component. The full build and live Designer/session tests were not completed because the build environment could not download Gradle.
 
 Implementation references: user-provided Interaction Details source, [SDK forum styling example](https://forum.inductiveautomation.com/t/questions-on-ignition-sdk-examples-perspective-component/68399) (posts 19–20), and [Ignition 8.3 built-in themes](https://docs.inductiveautomation.com/docs/8.3/ignition-modules/perspective/styles/perspective-built-in-themes).
+
+## Draggable Flex Repeater
+
+The **Embedding** palette includes Draggable Flex Repeater (`noceilings.display.draggableFlexRepeater`) with Row and Column presets. The component renders embedded views and supports mouse and touch reordering in horizontal and vertical single-line layouts.
+
+Set `props.path` to a project view and `props.instances` to an array of parameter objects. For example, use `drag.keyProperty = "asset"` for the following data.
+
+```json
+[
+    { "asset": "P101", "label": "Feed", "instancePosition": { "grow": 2 } },
+    { "asset": "P102", "label": "Return", "instanceStyle": { "classes": "Equipment/Return" } }
+]
+```
+
+Use a unique, stable string or number for each key. The default key property is `instanceId`. Both the configured key and `instanceId` remain available to the embedded view. Only `instanceStyle` and `instancePosition` are layout metadata. A supplied `index` overrides the current zero-based array index. Disable default view width for flexible row sizing or default view height for flexible column sizing.
+
+A keyed item keeps its mount path when the array order changes. A changed key or view path creates a new view. Missing or duplicate keys use best-effort matching by value and then position. Identical rows cannot reliably carry distinct local state through an external refresh. Embedded outputs write to individual fields at the current array position. One-way bindings can replace those writes.
+
+### Reordering
+
+Drag a dedicated handle to move an instance. The handle consumes space alongside the embedded view. Its position, icon and style are configurable using the native Perspective icon and style editors.
+
+| Property | Default | Behavior |
+|---|---|---|
+| `drag.enabled` | `true` | Enables single-axis drag reordering. |
+| `drag.keyProperty` | `instanceId` | Identifies the logical instance. |
+| `drag.handle.enabled` | `true` | Enables the dedicated handle. Disabling it permits dragging non-interactive areas of a view. Whole-item dragging can interfere with touch scrolling. |
+| `drag.handle.position` | `left` | Left, right, top or bottom. |
+| `drag.handle.icon` | `material/drag_indicator` | Native icon configuration, including color and style. |
+| `drag.handle.style` | `{}` | Native style configuration for the handle. |
+| `drag.threshold` | `6` | Minimum movement in pixels. |
+| `drag.animationDuration` | `200` | Peer animation duration in milliseconds. |
+| `drag.updateInstances` | `true` | Writes the latest instance array in the new order on drop. |
+
+The `onReorder` event fires once for a successful move and contains `fromIndex`, `toIndex`, `instances`, and `interaction`. With `drag.updateInstances = false`, the event proposes the new order and the application applies it through its authoritative data source. Cancellation and unchanged positions generate no event. Use unique keys when the source can update independently.
+
+Wrapped layouts still render with native flex positioning. Reordering is available for `nowrap` layouts, including reversed directions. Lists with a zero-size or hidden instance cannot start a drag. Designer editing displays the handles without activating them. Preview and session modes support reordering. Keyboard sorting and automatic scrolling are deferred.
+
+### Checking view identity
+
+Run `web/packages/client/test/draggable-flex-repeater.js` in an isolated browser document after loading Perspective's React, ReactDOM, PerspectiveClient and the module's compiled client bundle. The test uses a simulated page service and embedded view store. It throws on failure. Run `web/packages/client/test/draggable-flex-repeater-drag.js` in a real browser document with the same scripts and the compiled component CSS to exercise drag previews, output changes during dragging, mouse and touch pointer events, animations, controlled ordering, cancellation and mounted identity.
+
+For a live check, create an embedded view with a label bound to the key, a locally editable field, and an output parameter. Enter a distinct local value in each card, reverse the array from a session script, and check that the values follow their keys. Change an output and verify that only the new array position updates. Repeat with column layout, then remove and restore an item to check that only the restored view starts again.
