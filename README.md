@@ -4,7 +4,7 @@ This repository contains two independently built modules for Ignition Perspectiv
 
 | Module | What it provides |
 | --- | --- |
-| [Perspective Components](./perspective-components/README.md) | The `InteractionDetails` Flex container (`noceilings.container.interactionDetails`) captures configured mouse interaction metadata from its children. |
+| [Perspective Components](./perspective-components/README.md) | Components for mouse interaction details, browser copy to clipboard, and draggable repeated views. Draggable Flex Repeater (`noceilings.display.draggableFlexRepeater`) supports mouse and touch reordering while preserving embedded-view state. |
 | [Perspective Scripts](./perspective-scripts/README.md) | Gateway scripting for a Perspective page's browser clipboard and Gateway-side Selenium browser automation. |
 
 ## Scripting APIs
