@@ -12,6 +12,7 @@ import io.noceilings.ignition.perspective.components.common.DelegatingComponentD
 import io.noceilings.ignition.perspective.components.common.DesignerBrowserResources;
 import io.noceilings.ignition.perspective.components.common.container.InteractionDetails;
 import io.noceilings.ignition.perspective.components.common.input.CopyToClipboard;
+import io.noceilings.ignition.perspective.components.common.display.DraggableFlexRepeater;
 
 import javax.annotation.Nonnull;
 import javax.swing.*;
@@ -63,6 +64,13 @@ public class DesignerHook extends AbstractDesignerModuleHook {
                 return Optional.of(InteractiveSvgIcon.createIcon(DesignerHook.class, "/components/copyToClipboard/copyToClipboard.icon.svg"));
             }
         });
+        registry.registerComponent(new DelegatingComponentDescriptor(DraggableFlexRepeater.DESCRIPTOR) {
+            @Nonnull
+            @Override
+            public Optional<Icon> getIcon() {
+                return Optional.of(InteractiveSvgIcon.createIcon(DesignerHook.class, "/components/draggableFlexRepeater/draggableFlexRepeater.icon.svg"));
+            }
+        });
     }
 
     @Override
@@ -73,6 +81,7 @@ public class DesignerHook extends AbstractDesignerModuleHook {
     private void removeComponents() {
         registry.removeComponent(InteractionDetails.COMPONENT_ID);
         registry.removeComponent(CopyToClipboard.COMPONENT_ID);
+        registry.removeComponent(DraggableFlexRepeater.COMPONENT_ID);
         registry.removeComponent(DesignerBrowserResources.COMPONENT_ID);
     }
 }

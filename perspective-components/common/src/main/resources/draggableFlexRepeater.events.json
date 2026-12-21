@@ -1,0 +1,19 @@
+{
+    "events": [
+        {
+            "name": "onReorder",
+            "description": "Fired once when a user moves an instance to a different position.",
+            "schema": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["fromIndex", "toIndex", "instances", "interaction"],
+                "properties": {
+                    "fromIndex": { "type": "number", "description": "Original zero-based array index." },
+                    "toIndex": { "type": "number", "description": "Final zero-based array index." },
+                    "instances": { "type": "array", "items": { "type": "object", "additionalProperties": true } },
+                    "interaction": { "type": "string", "enum": ["mouse", "touch", "pen", "keyboard"] }
+                }
+            }
+        }
+    ]
+}

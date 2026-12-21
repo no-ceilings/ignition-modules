@@ -1,0 +1,129 @@
+{
+    "type": "object",
+    "additionalProperties": false,
+    "definitions": {
+        "position": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+                "grow": { "type": "number", "minimum": 0 },
+                "shrink": { "type": "number", "minimum": 0 },
+                "basis": { "$ref": "urn:ignition-schema:schemas/css-length.schema.json" }
+            }
+        },
+        "instancePosition": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+                "grow": { "type": "number", "minimum": 0 },
+                "shrink": { "type": "number", "minimum": 0 },
+                "basis": { "$ref": "urn:ignition-schema:schemas/css-length.schema.json" },
+                "align": { "type": "string", "enum": ["auto", "flex-start", "flex-end", "center", "baseline", "stretch"] }
+            }
+        }
+    },
+    "required": [
+        "path", "instances", "direction", "wrap", "justify", "alignItems", "alignContent",
+        "useDefaultViewWidth", "useDefaultViewHeight", "elementPosition", "elementStyle", "drag", "style"
+    ],
+    "properties": {
+        "path": {
+            "type": "string",
+            "format": "view-path",
+            "default": "",
+            "description": "Project view rendered once per instance."
+        },
+        "instances": {
+            "type": "array",
+            "default": [],
+            "description": "View parameters with optional instanceStyle and instancePosition overrides. Use a unique, stable parameter for drag.keyProperty.",
+            "items": {
+                "type": "object",
+                "additionalProperties": true,
+                "extension": { "view-params": { "path": "/path" } },
+                "properties": {
+                    "instanceStyle": { "$ref": "urn:ignition-schema:schemas/style-properties.schema.json" },
+                    "instancePosition": { "$ref": "#/definitions/instancePosition", "default": {} }
+                }
+            }
+        },
+        "direction": {
+            "type": "string",
+            "enum": ["row", "row-reverse", "column", "column-reverse"],
+            "default": "row"
+        },
+        "wrap": {
+            "type": "string",
+            "enum": ["nowrap", "wrap", "wrap-reverse"],
+            "default": "nowrap"
+        },
+        "justify": {
+            "type": "string",
+            "enum": ["flex-start", "center", "flex-end", "space-between", "space-around", "space-evenly"],
+            "default": "flex-start"
+        },
+        "alignItems": {
+            "type": "string",
+            "enum": ["flex-start", "flex-end", "center", "baseline", "stretch"],
+            "default": "stretch"
+        },
+        "alignContent": {
+            "type": "string",
+            "enum": ["flex-start", "center", "flex-end", "space-between", "space-around", "stretch"],
+            "default": "stretch"
+        },
+        "useDefaultViewWidth": {
+            "type": "boolean",
+            "default": true,
+            "description": "Use the view width in place of flexible sizing for rows."
+        },
+        "useDefaultViewHeight": {
+            "type": "boolean",
+            "default": true,
+            "description": "Use the view height in place of flexible sizing for columns."
+        },
+        "elementPosition": {
+            "$ref": "#/definitions/position",
+            "default": { "grow": 1, "shrink": 1, "basis": 0 }
+        },
+        "elementStyle": {
+            "$ref": "urn:ignition-schema:schemas/style-properties.schema.json",
+            "default": { "classes": "" }
+        },
+        "drag": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["keyProperty", "enabled", "handle", "threshold", "animationDuration", "updateInstances"],
+            "properties": {
+                "enabled": { "type": "boolean", "default": true, "description": "Allow reordering in single-axis layouts." },
+                "handle": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": ["enabled", "position", "icon", "style"],
+                    "properties": {
+                        "enabled": { "type": "boolean", "default": true, "description": "Use a dedicated handle. When disabled, drag from non-interactive areas of a view." },
+                        "position": { "type": "string", "enum": ["left", "right", "top", "bottom"], "default": "left" },
+                        "icon": {
+                            "$ref": "urn:ignition-schema:schemas/icon-schema.json",
+                            "default": { "path": "material/drag_indicator", "color": "", "style": {} }
+                        },
+                        "style": { "$ref": "urn:ignition-schema:schemas/style-properties.schema.json", "default": { "classes": "" } }
+                    }
+                },
+                "threshold": { "type": "number", "minimum": 0, "default": 6, "description": "Pointer movement in pixels before dragging begins." },
+                "animationDuration": { "type": "number", "minimum": 0, "default": 200, "description": "Duration of peer animations in milliseconds." },
+                "updateInstances": { "type": "boolean", "default": true, "description": "Write the reordered instances on drop. When false, emit the proposed order for application-controlled updates." },
+                "keyProperty": {
+                    "type": "string",
+                    "default": "instanceId",
+                    "description": "Name of a top-level view parameter with a unique, stable string or numeric value. The parameter is passed to the view. Without unique keys, state matching is best effort."
+                }
+            },
+            "default": { "keyProperty": "instanceId", "enabled": true, "handle": { "enabled": true, "position": "left", "icon": { "path": "material/drag_indicator", "color": "", "style": {} }, "style": { "classes": "" } }, "threshold": 6, "animationDuration": 200, "updateInstances": true }
+        },
+        "style": {
+            "$ref": "urn:ignition-schema:schemas/style-properties.schema.json",
+            "default": { "classes": "", "overflow": "auto" }
+        }
+    }
+}

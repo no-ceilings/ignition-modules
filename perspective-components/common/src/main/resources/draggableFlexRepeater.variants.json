@@ -1,0 +1,6 @@
+{
+    "variants": [
+        { "name": "row", "props": { "direction": "row" } },
+        { "name": "column", "props": { "direction": "column" } }
+    ]
+}

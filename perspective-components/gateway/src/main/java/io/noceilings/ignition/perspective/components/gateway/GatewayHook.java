@@ -11,6 +11,7 @@ import io.noceilings.ignition.perspective.components.common.Config;
 import io.noceilings.ignition.perspective.components.common.DesignerBrowserResources;
 import io.noceilings.ignition.perspective.components.common.container.InteractionDetails;
 import io.noceilings.ignition.perspective.components.common.input.CopyToClipboard;
+import io.noceilings.ignition.perspective.components.common.display.DraggableFlexRepeater;
 import java.util.Optional;
 
 public class GatewayHook extends AbstractGatewayModuleHook {
@@ -40,6 +41,7 @@ public class GatewayHook extends AbstractGatewayModuleHook {
             log.info("Registering No Ceilings components.");
             this.componentRegistry.registerComponent(InteractionDetails.DESCRIPTOR);
             this.componentRegistry.registerComponent(CopyToClipboard.DESCRIPTOR);
+            this.componentRegistry.registerComponent(DraggableFlexRepeater.DESCRIPTOR);
             this.componentRegistry.registerComponent(DesignerBrowserResources.DESCRIPTOR);
         } else {
             log.error("Reference to component registry not found, No Ceilings Components will fail to function!");
@@ -52,6 +54,7 @@ public class GatewayHook extends AbstractGatewayModuleHook {
         if (this.componentRegistry != null) {
             this.componentRegistry.removeComponent(InteractionDetails.COMPONENT_ID);
             this.componentRegistry.removeComponent(CopyToClipboard.COMPONENT_ID);
+            this.componentRegistry.removeComponent(DraggableFlexRepeater.COMPONENT_ID);
             this.componentRegistry.removeComponent(DesignerBrowserResources.COMPONENT_ID);
         } else {
             log.warn("Component registry was null, could not unregister NoCeilings Components.");

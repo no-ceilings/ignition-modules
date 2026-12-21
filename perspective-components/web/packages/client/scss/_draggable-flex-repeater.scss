@@ -1,0 +1,54 @@
+.nc-draggable-flex-repeater {
+    display: flex;
+    min-width: 0;
+    min-height: 0;
+}
+
+.nc-draggable-flex-repeater {
+    &__item {
+        display: flex;
+        position: relative;
+        min-width: 0;
+        min-height: 0;
+        align-items: stretch;
+        flex-direction: row;
+
+        &--contents { display: contents; }
+        &--right { flex-direction: row-reverse; }
+        &--top { flex-direction: column; }
+        &--bottom { flex-direction: column-reverse; }
+        &--whole { touch-action: none; cursor: grab; }
+
+        &--dragging {
+            z-index: 1;
+            cursor: grabbing;
+        }
+    }
+
+    &__handle {
+        display: inline-flex;
+        flex: 0 0 auto;
+        align-items: center;
+        justify-content: center;
+        box-sizing: border-box;
+        min-width: 28px;
+        min-height: 28px;
+        padding: 4px;
+        border: 0;
+        background: var(--neutral-20, #f4f4f4);
+        color: var(--neutral-100, #161616);
+        cursor: grab;
+        touch-action: none;
+        user-select: none;
+
+        svg { width: 20px; height: 20px; }
+
+        &:disabled { pointer-events: none; }
+        &:hover:not(:disabled) { background: var(--neutral-30, #d8d8d8); }
+    }
+
+    &--dragging {
+        user-select: none;
+        cursor: grabbing;
+    }
+}
